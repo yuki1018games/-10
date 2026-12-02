@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #eef6ff;
+    color: #0c2340;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes tile-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  65% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tile-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes success-pulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes victory-tile {
+  0% {
+    transform: scale(0.84);
+  }
+  45% {
+    transform: scale(1.07);
+  }
+  72% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes victory-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes victory-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.4);
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 0px), var(--ty, -80px), 0) rotate(var(--rot, 180deg)) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.animate-tile-pop {
+  animation: tile-pop 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tile-shake {
+  animation: tile-shake 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-success-in {
+  animation: success-pulse 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-victory-tile {
+  animation: victory-tile 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-victory-ring {
+  animation: victory-ring 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-victory-ring-delay {
+  animation: victory-ring 780ms cubic-bezier(0.16, 1, 0.3, 1) 110ms forwards;
+}
+
+.animate-victory-sheen {
+  animation: victory-sheen 650ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
+}
+
+.animate-confetti-burst {
+  animation: confetti-burst 760ms cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-pop,
+  .animate-tile-shake,
+  .animate-success-in,
+  .animate-victory-tile,
+  .animate-victory-ring,
+  .animate-victory-ring-delay,
+  .animate-victory-sheen,
+  .animate-confetti-burst {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

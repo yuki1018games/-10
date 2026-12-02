@@ -1,0 +1,6 @@
+{
+  "name": "メイク10 — テンパズル",
+  "description": "4つの数字と四則演算（＋・−・×・÷）を組み合わせて10を作る、直感的なパズルゲーム。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
